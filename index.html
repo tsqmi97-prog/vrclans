@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VRClans.org — Find Your Squad in VR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('home')">
+        <span class="logo-bracket">[</span>VRC<span class="logo-accent">LANS</span><span class="logo-bracket">]</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#" onclick="showPage('browse')" class="nav-link">Browse Clans</a>
+        <a href="#" onclick="showPage('home')" class="nav-link">Games</a>
+        <a href="#" onclick="requireAuth(() => showPage('dashboard'))" class="nav-link">Dashboard</a>
+      </div>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-ghost" onclick="showPage('login')">Sign In</button>
+        <button class="btn btn-primary" onclick="showPage('login')">Join Free</button>
+      </div>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="showPage('browse'); toggleMobileMenu()">Browse Clans</a>
+      <a href="#" onclick="requireAuth(() => showPage('dashboard')); toggleMobileMenu()">Dashboard</a>
+      <a href="#" onclick="showPage('login'); toggleMobileMenu()">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot pulse"></span> LIVE — VAIL VR &amp; BREACHERS
+        </div>
+        <h1 class="hero-title">
+          Find Your<br />
+          <span class="hero-highlight">VR Squad.</span>
+        </h1>
+        <p class="hero-sub">The home for competitive VR clans. Browse teams, apply to join, or build your own crew across VAIL VR and Breachers.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showPage('browse')">Browse Clans</button>
+          <button class="btn btn-outline btn-lg" onclick="showPage('login')">Create a Clan</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill" id="stat-clans"><span class="stat-num">—</span><span class="stat-label">Clans</span></div>
+          <div class="stat-pill" id="stat-members"><span class="stat-num">—</span><span class="stat-label">Members</span></div>
+          <div class="stat-pill"><span class="stat-num">2</span><span class="stat-label">Games</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-float card-1">
+          <div class="hc-tag">VAIL VR</div>
+          <div class="hc-name">APEX PROTOCOL</div>
+          <div class="hc-members">24 members</div>
+        </div>
+        <div class="hero-card-float card-2">
+          <div class="hc-tag">BREACHERS</div>
+          <div class="hc-name">BREACH SQUAD</div>
+          <div class="hc-members">18 members</div>
+        </div>
+        <div class="hero-card-float card-3">
+          <div class="hc-tag">MULTI</div>
+          <div class="hc-name">VOID RUNNERS</div>
+          <div class="hc-members">31 members</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="section games-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Supported Games</h2>
+          <p>Compete across the biggest VR shooters</p>
+        </div>
+        <div class="games-grid">
+          <div class="game-card" onclick="filterAndBrowse('VAIL VR')">
+            <div class="game-art vail-art">
+              <div class="game-art-inner">
+                <span class="game-icon">⚡</span>
+              </div>
+            </div>
+            <div class="game-info">
+              <h3>VAIL VR</h3>
+              <p>Tactical team-based VR shooter. Arm yourselves and compete.</p>
+              <div class="game-meta">
+                <span class="badge">Tactical</span>
+                <span class="badge">5v5</span>
+              </div>
+            </div>
+          </div>
+          <div class="game-card" onclick="filterAndBrowse('Breachers')">
+            <div class="game-art breachers-art">
+              <div class="game-art-inner">
+                <span class="game-icon">🔥</span>
+              </div>
+            </div>
+            <div class="game-info">
+              <h3>Breachers</h3>
+              <p>Team-based VR FPS with a focus on close-quarters breaching.</p>
+              <div class="game-meta">
+                <span class="badge">Tactical</span>
+                <span class="badge">5v5</span>
+              </div>
+            </div>
+          </div>
+          <div class="game-card game-card-soon">
+            <div class="game-art soon-art">
+              <div class="game-art-inner">
+                <span class="game-icon">+</span>
+              </div>
+            </div>
+            <div class="game-info">
+              <h3>More Coming</h3>
+              <p>Additional VR games will be supported as the platform grows.</p>
+              <div class="game-meta">
+                <span class="badge badge-dim">Soon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED CLANS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Clans</h2>
+          <a href="#" class="section-link" onclick="showPage('browse')">View all →</a>
+        </div>
+        <div class="clans-grid" id="featuredClans">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-glow"></div>
+          <h2>Ready to find your squad?</h2>
+          <p>Join VRClans.org and connect with competitive VR players worldwide.</p>
+          <button class="btn btn-primary btn-lg" onclick="showPage('login')">Get Started Free</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span class="nav-logo"><span class="logo-bracket">[</span>VRC<span class="logo-accent">LANS</span><span class="logo-bracket">]</span></span>
+          <span class="footer-copy">© 2025 VRClans.org — Built for VR players</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ═══════════════════ LOGIN PAGE ═══════════════════ -->
+  <div id="page-login" class="page">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo"><span class="logo-bracket">[</span>VRC<span class="logo-accent">LANS</span><span class="logo-bracket">]</span></div>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Sign in with Discord to manage your clan and profile.</p>
+        <button class="btn btn-discord btn-lg" id="discordLoginBtn" onclick="loginWithDiscord()">
+          <svg width="20" height="20" viewBox="0 0 71 55" fill="none"><g clip-path="url(#a)"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.5.4a40.8 40.8 0 0 0-1.8 3.7 54.1 54.1 0 0 0-16.2 0A40 40 0 0 0 25.7.4 58.4 58.4 0 0 0 11 4.9C1.6 18.8-1 32.3.3 45.7a59 59 0 0 0 18 9.1 44.4 44.4 0 0 0 3.8-6.2 38.3 38.3 0 0 1-6-2.9l1.5-1.1a42.1 42.1 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.2 44.2 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1C72 30.4 68.2 17 60.1 4.9ZM23.7 37.8c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z" fill="currentColor"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h71v55H0z"/></clipPath></defs></svg>
+          Continue with Discord
+        </button>
+        <div id="authMessage" class="auth-message"></div>
+        <p class="auth-terms">By signing in you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ BROWSE PAGE ═══════════════════ -->
+  <div id="page-browse" class="page">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1>Browse Clans</h1>
+        <p>Find your perfect VR team</p>
+      </div>
+      <div class="browse-filters">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" id="clanSearch" class="search-input" placeholder="Search clans..." oninput="filterClans()" />
+        </div>
+        <select class="filter-select" id="gameFilter" onchange="filterClans()">
+          <option value="">All Games</option>
+          <option value="VAIL VR">VAIL VR</option>
+          <option value="Breachers">Breachers</option>
+          <option value="Multi">Multi-Game</option>
+        </select>
+        <select class="filter-select" id="sizeFilter" onchange="filterClans()">
+          <option value="">Any Size</option>
+          <option value="small">Small (1–10)</option>
+          <option value="medium">Medium (11–30)</option>
+          <option value="large">Large (30+)</option>
+        </select>
+      </div>
+      <div class="clans-grid" id="browseClans">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <div id="noClanResults" class="empty-state" style="display:none;">
+        <div class="empty-icon">🔍</div>
+        <h3>No clans found</h3>
+        <p>Try adjusting your search or filters</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ CLAN PROFILE PAGE ═══════════════════ -->
+  <div id="page-clan" class="page">
+    <div id="clanProfileContent">
+      <!-- Dynamically filled -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════ DASHBOARD PAGE ═══════════════════ -->
+  <div id="page-dashboard" class="page">
+    <div class="container page-container">
+      <div class="dash-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="dashWelcome">Welcome back</p>
+        </div>
+        <div class="dash-header-actions">
+          <button class="btn btn-primary" onclick="openModal('createClanModal')" id="createClanBtn">+ Create Clan</button>
+          <button class="btn btn-ghost" onclick="logout()">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- No clan state -->
+      <div id="noClanState" class="empty-state" style="display:none;">
+        <div class="empty-icon">🏴</div>
+        <h3>You're not in any clan yet</h3>
+        <p>Create your own clan or browse to find one to join.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" onclick="openModal('createClanModal')">Create a Clan</button>
+          <button class="btn btn-outline" onclick="showPage('browse')">Browse Clans</button>
+        </div>
+      </div>
+
+      <!-- User's clans -->
+      <div id="myClanSection" style="display:none;">
+        <div class="dash-tabs">
+          <button class="dash-tab active" onclick="switchDashTab('overview', this)">Overview</button>
+          <button class="dash-tab" onclick="switchDashTab('members', this)">Members</button>
+          <button class="dash-tab" onclick="switchDashTab('requests', this)">Join Requests <span class="badge-count" id="requestCount">0</span></button>
+          <button class="dash-tab" onclick="switchDashTab('settings', this)">Settings</button>
+        </div>
+
+        <!-- Overview tab -->
+        <div class="dash-panel active" id="tab-overview">
+          <div class="dash-overview-grid" id="dashOverviewContent"></div>
+        </div>
+
+        <!-- Members tab -->
+        <div class="dash-panel" id="tab-members">
+          <div class="members-list" id="dashMembersList"></div>
+        </div>
+
+        <!-- Requests tab -->
+        <div class="dash-panel" id="tab-requests">
+          <div class="requests-list" id="dashRequestsList"></div>
+        </div>
+
+        <!-- Settings tab -->
+        <div class="dash-panel" id="tab-settings">
+          <div class="settings-form" id="dashSettingsForm"></div>
+        </div>
+      </div>
+
+      <!-- Joined clans (non-owner) -->
+      <div id="joinedClansSection" style="display:none;">
+        <h2 class="section-title">Your Clans</h2>
+        <div class="clans-grid" id="joinedClansList"></div>
+        <div class="joined-browse">
+          <button class="btn btn-outline" onclick="showPage('browse')">Browse More Clans</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ USER PROFILE PAGE ═══════════════════ -->
+  <div id="page-profile" class="page">
+    <div id="profileContent"></div>
+  </div>
+
+  <!-- ═══════════════════ ADMIN PAGE ═══════════════════ -->
+  <div id="page-admin" class="page">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1>Admin Panel</h1>
+        <p>Manage reports and platform content</p>
+      </div>
+      <div class="admin-grid">
+        <div class="card">
+          <h3>Reports</h3>
+          <div id="adminReports" class="reports-list"></div>
+        </div>
+        <div class="card">
+          <h3>Recent Clans</h3>
+          <div id="adminClans"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ MODALS ═══════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeAllModals()"></div>
+
+  <!-- Create Clan Modal -->
+  <div class="modal" id="createClanModal">
+    <div class="modal-header">
+      <h3>Create a Clan</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Clan Name <span class="required">*</span></label>
+        <input type="text" id="newClanName" class="form-input" placeholder="APEX PROTOCOL" maxlength="40" />
+      </div>
+      <div class="form-group">
+        <label>Tag (short code)</label>
+        <input type="text" id="newClanTag" class="form-input" placeholder="APX" maxlength="6" />
+      </div>
+      <div class="form-group">
+        <label>Tagline</label>
+        <input type="text" id="newClanTagline" class="form-input" placeholder="We play to win." maxlength="80" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="newClanDesc" class="form-textarea" placeholder="Tell players about your clan..." rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Primary Game</label>
+        <select id="newClanGame" class="form-select">
+          <option value="VAIL VR">VAIL VR</option>
+          <option value="Breachers">Breachers</option>
+          <option value="Multi">Multi-Game</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Region</label>
+        <select id="newClanRegion" class="form-select">
+          <option value="NA">North America</option>
+          <option value="EU">Europe</option>
+          <option value="APAC">Asia Pacific</option>
+          <option value="Global">Global</option>
+        </select>
+      </div>
+      <div id="createClanError" class="error-msg"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAllModals()">Cancel</button>
+      <button class="btn btn-primary" onclick="createClan()">Create Clan</button>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal" id="reportModal">
+    <div class="modal-header">
+      <h3>Report</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Reason</label>
+        <select id="reportReason" class="form-select">
+          <option value="spam">Spam</option>
+          <option value="harassment">Harassment</option>
+          <option value="inappropriate">Inappropriate content</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Details</label>
+        <textarea id="reportDetails" class="form-textarea" placeholder="Describe the issue..." rows="3"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAllModals()">Cancel</button>
+      <button class="btn btn-danger" onclick="submitReport()">Submit Report</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
